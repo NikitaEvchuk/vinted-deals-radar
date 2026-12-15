@@ -1,0 +1,20 @@
+# Secrets
+.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Raw / intermediate data (never commit)
+data/raw/*.jsonl
+data/batch/
+
+# Playwright
+playwright-report/
+test-results/
+
+# Local roadmaps (not pushed to GitHub)
+docs/ROADMAP*.md
