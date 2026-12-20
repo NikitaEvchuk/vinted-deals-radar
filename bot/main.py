@@ -31,17 +31,22 @@ def get_main_menu() -> InlineKeyboardMarkup:
 
 def format_deal_card(deal: dict) -> tuple[str, InlineKeyboardMarkup]:
     """Format deal card message and Vinted URL button."""
+    size = deal.get("size_norm") or "N/A"
+    condition = deal.get("condition") or "N/A"
+    defect = deal.get("defect_level") or "unknown"
+
     text = (
         f"🏷 <b>{deal['title']}</b>\n\n"
         f"• <b>Brand:</b> {deal['brand']}\n"
-        f"• <b>Size:</b> {deal['size']}\n"
-        f"• <b>Condition:</b> {deal['condition']}\n"
-        f"• <b>Price:</b> {deal['price']} {deal['currency']} "
-        f"(market ~{deal['benchmark_price']} {deal['currency']}, save <b>-{deal['discount_pct']}%</b>)"
+        f"• <b>Size:</b> {size}\n"
+        f"• <b>Condition:</b> {condition} (defect: {defect})\n"
+        f"• <b>Price:</b> {deal['price_pln']} PLN "
+        f"(market ~{deal['median_price_pln']} PLN, save <b>-{deal['discount_pct']}%</b>)\n"
+        f"• <b>Deal Score:</b> {deal['deal_score']}"
     )
     keyboard = InlineKeyboardMarkup(
         inline_keyboard=[
-            [InlineKeyboardButton(text="🔗 Open on Vinted", url=deal["url"])]
+            [InlineKeyboardButton(text="🔗 Open on Vinted", url=deal["item_url"])]
         ]
     )
     return text, keyboard
