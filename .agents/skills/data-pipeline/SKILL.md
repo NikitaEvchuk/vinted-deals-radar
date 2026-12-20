@@ -6,7 +6,7 @@ description: Use when working on Vinted scraping, Gemini Batch API enrichment, P
 # Data Engineering & Analytics Playbook
 
 ## 1. Scraping (`data_pipeline/scraper/`)
-- Prefer intercepting Vinted's internal JSON API (`/api/v2/catalog/items`) via Playwright network listeners over brittle CSS/HTML scraping.
+- Prefer intercepting Vinted's internal JSON API (`https://api.vinted.pl/svc-catalogue/items`, formerly `/api/v2/catalog/items`) via Playwright network listeners over brittle CSS/HTML scraping.
 - Always implement checkpointing: read existing `item_id`s from `data/raw/*.jsonl` before scraping, and append each new item immediately with `flush()`.
 - Enforce human-like randomized delays (`2.5–5.5s`) and exponential backoff on HTTP `403`/`429`.
 

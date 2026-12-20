@@ -11,6 +11,7 @@ __pycache__/
 # Raw / intermediate data (never commit)
 data/raw/*.jsonl
 data/batch/
+docs/samples/*.json
 
 # Playwright
 playwright-report/
