@@ -17,5 +17,6 @@ docs/samples/*.json
 playwright-report/
 test-results/
 
-# Local roadmaps (not pushed to GitHub)
+# Local docs & notes (not pushed to GitHub)
 docs/ROADMAP*.md
+docs/vinted_api_notes.md
